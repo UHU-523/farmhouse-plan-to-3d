@@ -12,6 +12,7 @@ __pycache__/
 # generated / runtime
 output/
 *.log
+plugins/*/dist/
 
 # editors / OS
 .idea/

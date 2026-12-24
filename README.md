@@ -9,6 +9,8 @@
 本仓库从**农房设计工作台 V19** 中把「平面图转 3D」功能单独拆出：保留 PDF 解析、实测模型重建、WebGL 三维场景、房间量测和图纸核对，移除了方案生成、审图、方案展板等页面，以及不属于本功能的 Blender 渲染入口。独立部署，配置、示例、测试和文档都在仓库内。
 
 > 只看效果图？照片级 Blender Cycles 渲染在配套仓库：[farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
+>
+> 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-3d](https://uhu-523.github.io/farmhouse-plan-to-3d/)。
 
 ![农房平面图转 3D 工作台](docs/screenshots/workspace.png)
 
@@ -102,6 +104,29 @@ http://127.0.0.1:8770/?sample=1
 - 单个 PDF 默认上限 16 MiB，可用 `max_upload_mb` 调大。
 - 本工具是**方案阶段可视化与核对工具**，不是施工图审查或报建成果；重要尺寸以正式审批图纸为准。
 
+## SketchUp 插件
+
+在 SketchUp 里直接把方案图集 PDF 重建为可编辑的 3D 农房与庭院。
+
+- 下载安装包：[farmhouse-plan-to-sketchup-1.0.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz)
+- 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-3d](https://uhu-523.github.io/farmhouse-plan-to-3d/)
+- 插件详细说明：[plugins/sketchup/farmhouse_plan_to_sketchup/README.md](plugins/sketchup/farmhouse_plan_to_sketchup/README.md)
+
+### 安装
+
+1. 先按下文启动本机 3D 服务（`start.cmd` 或 `python app.py`）。
+2. 下载上面的 `.rbz`，**不要解压**。
+3. SketchUp：`Extensions > Extension Manager` → **Install Extension** → 选择该 `.rbz`，启用 **农房平面图转 3D**。
+4. 菜单 `Extensions > 农房平面图转 3D > 导入平面图 PDF...`，选择 PDF 和建筑风貌。
+
+### 功能与限制
+
+- 通过 `/api/3d/parse` 读取实测几何，生成按楼层 / 屋顶 / 场地组织的原生面、组和基础材质。
+- 每个构件组单独成组，便于隐藏或编辑；支持 8 种风貌。
+- 需要 SketchUp 2021 或更新版本（标准 Ruby API）；本机未安装 SketchUp 时无法做真实安装测试，插件已通过 Ruby 语法检查与 SketchUp API 桩对象逻辑测试。
+- 目前只导入实测网格与场地构件，不含程序化树冠。
+- 照片级效果图请使用配套的 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render) 或 Blender 插件。
+
 ## 配置
 
 配置模板：[config.example.json](config.example.json)。复制为 `config.json` 后按需修改（该文件已加入 `.gitignore`）：
@@ -170,6 +195,7 @@ farmhouse-plan-to-3d/
 │  ├─ assets/room-overlay.js  房间尺寸标注
 │  └─ assets/vendor/          Three.js r170、PDF.js、贴图
 ├─ docs/                      使用、配置与 API 文档
+├─ plugins/sketchup/           SketchUp 扩展源码、安装说明与构建脚本
 ├─ samples/                   示例 PDF
 └─ tests/                     unittest 冒烟测试
 ```
@@ -255,4 +281,4 @@ web/assets/3d.js（Three.js r170 / WebGL2）
 
 ## English summary
 
-**Farmhouse Plan → 3D** turns a farmhouse plan-atlas PDF into an interactive WebGL 3D courtyard and house. It parses the embedded model, verifies page binding, rebuilds walls/openings/roof/landscape, supports eight regional styles, exploded floor views, on-demand room dimensions, drawing-vs-model audit and PNG export. Everything runs locally with Python + Flask + Three.js; no Blender, external API keys or cloud services are required. See [docs/USAGE.md](docs/USAGE.md), [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/API.md](docs/API.md).
+**Farmhouse Plan → 3D** turns a farmhouse plan-atlas PDF into an interactive WebGL 3D courtyard and house. It parses the embedded model, verifies page binding, rebuilds walls/openings/roof/landscape, supports eight regional styles, exploded floor views, on-demand room dimensions, drawing-vs-model audit and PNG export. Everything runs locally with Python + Flask + Three.js; no Blender, external API keys or cloud services are required. A SketchUp extension is included for native geometry import. See [docs/USAGE.md](docs/USAGE.md), [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/API.md](docs/API.md).

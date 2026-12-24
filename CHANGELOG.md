@@ -1,5 +1,27 @@
 # 更新记录
 
+## v1.1.0 — 2026-12-25
+
+新增 SketchUp 插件与在线下载页。
+
+### 新增
+
+- **SketchUp 扩展（v1.0.0，`.rbz`）**：通过本机 `/api/3d/parse` 读取实测几何，在 SketchUp 内创建按楼层 / 屋顶 / 场地拆分的原生组、面和基础材质。
+- 支持 8 种建筑风貌、构件分组、按图纸角度校正、米制到 SketchUp 内部单位换算。
+- 提供菜单「Extensions > 农房平面图转 3D」：导入 PDF、检查服务、设置服务地址、打开项目主页。
+- 插件构建脚本 `plugins/sketchup/build_extension.py`、安装说明与许可证。
+- GitHub Pages 静态介绍与下载页：`https://uhu-523.github.io/farmhouse-plan-to-3d/`。
+
+### 变更
+
+- 服务版本提升至 `1.1.0`；没有 API 破坏性变更。
+- README 补充 SketchUp 插件、Blender 插件链接与在线下载页。
+
+### 测试
+
+- 现有 12 项 unittest 通过。
+- 本机未安装 SketchUp，扩展未做真实 SketchUp 运行时安装测试；已通过 Ruby 4.0.10 语法检查、SketchUp API 桩对象逻辑测试，并对运行中的 3D 服务实际完成 `fetch_model`（示例 PDF 127 个构件组）与 `build_scene`（26,348 个面）流程。
+
 ## v1.0.0 — 2026-12-24
 
 首个独立发布版本，从农房设计工作台 V19 中拆出「平面图转 3D」功能。

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>农房平面图转 3D · 从方案图集到可编辑的 SketchUp 模型</title>
+  <meta name="description" content="下载农房平面图转 3D 完整工具与 SketchUp 插件（.rbz）。从农房方案图集 PDF 本地重建可旋转、可量测、可核对的整院 3D，支持 8 种建筑风貌，完全离线运行。">
+  <link rel="canonical" href="https://uhu-523.github.io/farmhouse-plan-to-3d/">
+  <meta name="theme-color" content="#f5f1e7">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:site_name" content="Farmhouse Plan → 3D">
+  <meta property="og:title" content="农房平面图转 3D · 下载与 SketchUp 插件">
+  <meta property="og:description" content="从农房方案图集 PDF 到可编辑 SketchUp 模型。8 种建筑风貌，逐房量测与图纸核对，完全在本机运行。">
+  <meta property="og:url" content="https://uhu-523.github.io/farmhouse-plan-to-3d/">
+  <meta property="og:image" content="https://uhu-523.github.io/farmhouse-plan-to-3d/screenshots/workspace.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/site.css">
+  <script src="assets/site.js" defer></script>
+</head>
+<body class="theme-3d">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="农房平面图转 3D · 返回顶部">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3.5 10.8 12 4l8.5 6.8"/>
+            <path d="M5.8 9.8v9.4h12.4V9.8"/>
+            <path d="M9.8 19.2v-5.6h4.4v5.6"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>农房平面图转 3D</strong>
+          <small>Farmhouse Plan → 3D</small>
+        </span>
+      </a>
+      <nav class="site-nav" aria-label="页面导航">
+        <a href="#features">功能</a>
+        <a href="#plugin">SketchUp 插件</a>
+        <a href="#gallery">截图</a>
+        <a href="#start">使用</a>
+        <a href="https://github.com/UHU-523/farmhouse-plan-to-3d" target="_blank" rel="noopener">GitHub ↗</a>
+      </nav>
+      <a class="header-cta" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">下载插件 ↓</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Local-first · SketchUp extension · MIT</p>
+          <h1 id="hero-title">
+            <span class="h1-line">农房方案图集，</span>
+            <span class="h1-line accent-text">变成可编辑的</span>
+            <span class="h1-line accent-text">SketchUp 模型。</span>
+          </h1>
+          <p class="lede">读取 PDF 内嵌的实测模型，重建墙体、门窗、屋面与整院景观。先在 WebGL 里量测核对，再把同一份几何导入 SketchUp 继续修改。</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+              下载 SketchUp 插件 (.rbz)
+            </a>
+            <a class="button button--secondary" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-3d-v1.1.0.zip" target="_blank" rel="noopener">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5h13v10h-13zM3.5 6.5v-3h5l1.6 2h6.4v1"/></svg>
+              下载完整工具
+            </a>
+            <a class="button button--ghost" href="https://github.com/UHU-523/farmhouse-plan-to-3d" target="_blank" rel="noopener">在 GitHub 查看 <span aria-hidden="true">↗</span></a>
+          </div>
+          <p class="hero-meta">
+            <span><span class="dot" aria-hidden="true"></span>完整工具 v1.1.0</span>
+            <span><span class="dot" aria-hidden="true"></span>SketchUp 插件 v1.0.0</span>
+            <span><span class="dot" aria-hidden="true"></span>Python 3.10+</span>
+            <span><span class="dot" aria-hidden="true"></span>MIT License</span>
+          </p>
+          <p class="hero-note">插件依赖本机 3D 服务：请先下载完整工具并运行 <span class="inline-code">start.cmd</span>（默认 <span class="inline-code">http://127.0.0.1:8770</span>），无需登录，也不需要 Blender。</p>
+        </div>
+        <div class="hero-visual">
+          <div class="browser-frame">
+            <div class="browser-bar">
+              <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="browser-address">127.0.0.1:8770 · 完全本机运行</span>
+            </div>
+            <img class="browser-shot" src="assets/pages/workspace.webp" width="1480" height="920" alt="农房平面图转 3D 工作台：左侧参数、中央 3D 农房与庭院、右侧 PDF 图纸页预览" fetchpriority="high">
+          </div>
+          <span class="hero-side-tag"><span class="status-dot" aria-hidden="true"></span>示例图纸 · 2 层 / 21 个房间 / 127 个构件组</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="关键数据">
+      <div class="container stats-grid">
+        <div class="stat"><strong>8</strong><span>种建筑风貌</span></div>
+        <div class="stat"><strong>127</strong><span>示例构件组</span></div>
+        <div class="stat"><strong>21</strong><span>示例房间</span></div>
+        <div class="stat"><strong>0</strong><span>云端依赖</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">What you get</p>
+          <h2 id="features-title">从 PDF 到可编辑的整院 3D</h2>
+          <p>这是一个面向方案阶段的本地工具：把工作台里的平面图转 3D 能力单独拆出，配置、示例、测试和文档都在仓库里。</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <span class="card-index">01</span>
+            <h3>实测重建</h3>
+            <p>读取图集内嵌的实测模型，按楼层重建墙体、门窗、楼梯、屋面与庭院构件，并通过页证据哈希校验，避免用到过期或混版图纸。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">02</span>
+            <h3>8 种建筑风貌</h3>
+            <p>新中式、江南、浙东、现代、闽南、徽派、苏式园林、欧式。带完整风貌参数的图集可以实时重算屋面、门廊与檐口。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">03</span>
+            <h3>量测与核对</h3>
+            <p>逐房查看净尺寸与面积，图纸值与模型量测值逐项比对，支持只看差异和构件定位；当前机位可导出高清 PNG。</p>
+          </article>
+          <article class="feature-card">
+            <span class="card-index">04</span>
+            <h3>SketchUp 原生几何</h3>
+            <p>RBZ 扩展从同一份 JSON 生成场地、楼层与屋顶组；每个构件单独成组，可隐藏、移动、替换材质或继续编辑。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--plugin" id="plugin" aria-labelledby="plugin-title">
+      <div class="container">
+        <div class="plugin-panel">
+          <div class="plugin-grid">
+            <div>
+              <p class="eyebrow">SketchUp Extension · v1.0.0</p>
+              <h2 id="plugin-title">在 SketchUp 里继续改方案。</h2>
+              <p>不想只在浏览器里看？安装 SketchUp 扩展，把实测几何直接变成模型里的组、面和基础材质。插件与 Web 工作台共用同一套本地解析服务。</p>
+              <ol class="plugin-points">
+                <li>
+                  <span class="num" aria-hidden="true">1</span>
+                  <div><strong>先启动本地服务</strong><span>解压完整工具后运行 <span class="inline-code">start.cmd</span>。默认服务地址 <span class="inline-code">http://127.0.0.1:8770</span>，可在插件菜单里修改。</span></div>
+                </li>
+                <li>
+                  <span class="num" aria-hidden="true">2</span>
+                  <div><strong>安装 .rbz 扩展</strong><span>SketchUp：<span class="inline-code">Extensions › Extension Manager › Install Extension</span>，选择下载的 RBZ 并启用「农房平面图转 3D」。</span></div>
+                </li>
+                <li>
+                  <span class="num" aria-hidden="true">3</span>
+                  <div><strong>从 PDF 生成模型</strong><span>菜单 <span class="inline-code">Extensions › 农房平面图转 3D › 导入平面图 PDF…</span>，选择图纸与建筑风貌，等待按层分组的模型创建完成。</span></div>
+                </li>
+              </ol>
+              <div class="plugin-actions">
+                <a class="button button--gold" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                  下载 SketchUp 插件
+                </a>
+                <a class="button button--outline-light" href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/plugins/sketchup/farmhouse_plan_to_sketchup/README.md" target="_blank" rel="noopener">插件说明 ↗</a>
+              </div>
+              <p class="plugin-compat">
+                <span><span class="dot" aria-hidden="true"></span>SketchUp 2021+</span>
+                <span><span class="dot" aria-hidden="true"></span>RBZ · ~8 KB</span>
+                <span><span class="dot" aria-hidden="true"></span>本机服务 8770</span>
+                <span><span class="dot" aria-hidden="true"></span>MIT</span>
+              </p>
+              <p class="plugin-note">说明：这是网格导入，不是参数化墙体/门窗组件；本版本导入实测网格与场地构件，不包含程序化树冠。完整工具仍可继续在浏览器里做量测、核对与导出。</p>
+            </div>
+            <div class="file-card">
+              <div class="file-head">
+                <span class="file-badge" aria-hidden="true">RBZ</span>
+                <div>
+                  <h3>farmhouse-plan-to-sketchup-1.0.0.rbz</h3>
+                  <p>SketchUp Extension · v1.0.0 · ~8 KB</p>
+                </div>
+              </div>
+              <a class="button button--primary button--block" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                下载 .rbz
+              </a>
+              <div class="file-divider"></div>
+              <ol class="file-steps">
+                <li>SketchUp 打开 <code>Extensions › Extension Manager</code>，点击 <code>Install Extension</code>。</li>
+                <li>选择 RBZ，确认并启用 <code>农房平面图转 3D</code>。</li>
+                <li>保持本地服务运行，从菜单导入方案图集 PDF。</li>
+              </ol>
+              <div class="verified">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 10.5 3.4 3.4 7.6-7.8"/></svg>
+                <span>构建验证：Ruby 语法检查 + SketchUp API 桩对象逻辑测试，并对本地服务实际导入示例 PDF 的 127 个构件组 / 26,348 个面。本环境未安装 SketchUp，尚未做真实 SketchUp 启动测试。</span>
+              </div>
+              <div class="file-links">
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-3d-v1.1.0.zip" target="_blank" rel="noopener">完整工具 (.zip)</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.1.0" target="_blank" rel="noopener">Release 与 SHA256</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/plugins/sketchup/farmhouse_plan_to_sketchup/README.md" target="_blank" rel="noopener">插件 README</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Screenshots</p>
+          <h2 id="gallery-title">先看看实际界面</h2>
+          <p>下面两张截图来自示例 PDF（2 层、21 个房间）的实际 Web 工作台；点击可放大查看。</p>
+        </div>
+        <div class="gallery-grid gallery-grid--two">
+          <figure class="shot-card">
+            <button class="shot-button" type="button" data-lightbox data-full="assets/pages/workspace.webp" data-caption="3D 工作台：左侧参数、中央 3D 模型、右侧 PDF 图纸页" aria-label="放大查看 3D 工作台截图">
+              <img src="assets/pages/workspace.webp" width="1480" height="920" loading="lazy" decoding="async" alt="农房平面图转 3D 工作台：左侧是参数面板，中央是 3D 农房与庭院，右侧是 PDF 图纸页">
+            </button>
+            <figcaption>
+              <strong>3D 工作台</strong>
+              <span>实测模型、多风貌、图纸核对与 3D 预览</span>
+            </figcaption>
+          </figure>
+          <figure class="shot-card">
+            <button class="shot-button" type="button" data-lightbox data-full="assets/pages/room-measure.webp" data-caption="房间尺寸与面积模式：示例图纸，一层房间" aria-label="放大查看房间量测截图">
+              <img src="assets/pages/room-measure.webp" width="1480" height="920" loading="lazy" decoding="async" alt="房间尺寸与面积模式：3D 模型中显示每层房间净尺寸与面积标注">
+            </button>
+            <figcaption>
+              <strong>房间尺寸与面积</strong>
+              <span>逐层选择房间，读取净尺寸与面积</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="start" aria-labelledby="start-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">Get started</p>
+          <h2 id="start-title">三步开始，不用注册。</h2>
+          <p>完整工具是一个本地源码包，在 Windows 上双击即可启动；macOS / Linux 也可用 Python 方式运行。</p>
+        </div>
+        <div class="start-grid">
+          <div class="steps-card">
+            <h3>本地运行</h3>
+            <ol class="steps">
+              <li>
+                <span class="step-number" aria-hidden="true">1</span>
+                <div>
+                  <strong>下载完整工具并解压</strong>
+                  <p>下载 Release 中的 <code>farmhouse-plan-to-3d-v1.1.0.zip</code>，解压到任意目录。包内包含服务、Web 工作台、文档和 SketchUp 插件源码。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">2</span>
+                <div>
+                  <strong>启动本地服务</strong>
+                  <p>Windows 双击 <code>start.cmd</code>；macOS / Linux 运行 <code>./start.sh</code>。首次启动会自动创建虚拟环境并安装依赖，完成后打开浏览器。</p>
+                </div>
+              </li>
+              <li>
+                <span class="step-number" aria-hidden="true">3</span>
+                <div>
+                  <strong>在浏览器或 SketchUp 里使用</strong>
+                  <p>浏览器打开 <code>http://127.0.0.1:8770/</code>，载入示例或上传 PDF；需要 SketchUp 原生几何时，安装上方下载的 RBZ 插件。</p>
+                </div>
+              </li>
+            </ol>
+            <div class="code-box">
+              <div class="code-head">
+                <span class="code-label">启动命令</span>
+                <button class="copy-button" type="button" data-copy-target="start-commands">复制</button>
+              </div>
+              <pre><code id="start-commands">start.cmd
+
+# macOS / Linux
+./start.sh
+
+# 或者手动运行
+python app.py --open</code></pre>
+            </div>
+          </div>
+          <div class="side-stack">
+            <div class="requirements-card">
+              <h3>你需要准备</h3>
+              <ul class="check-list">
+                <li>Windows 10/11（推荐），或 macOS / Linux</li>
+                <li>Python 3.10+，首次启动会自动安装依赖</li>
+                <li>支持 WebGL2 的 Edge、Chrome 或 Firefox</li>
+                <li>需要 SketchUp 插件时：SketchUp 2021+</li>
+                <li>不需要 Blender、GPU 或 API Key</li>
+              </ul>
+            </div>
+            <div class="download-card">
+              <h3>下载完整工具</h3>
+              <p>完整源码包包含服务、前端、文档、示例与测试。下载后可离线运行；文件与 SHA256 都在 Release 页。</p>
+              <div class="download-actions">
+                <a class="button button--primary" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-3d-v1.1.0.zip" target="_blank" rel="noopener">
+                  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5v9.2m0 0 3.2-3.2M10 12.7 6.8 9.5M4 16.5h12"/></svg>
+                  完整工具 (.zip)
+                </a>
+                <a class="button button--secondary" href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.1.0" target="_blank" rel="noopener">Release 页</a>
+              </div>
+              <div class="text-link-row">
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz" target="_blank" rel="noopener">SketchUp 插件 (.rbz) ↗</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/docs/USAGE.md" target="_blank" rel="noopener">使用说明 ↗</a>
+                <a href="https://github.com/UHU-523/farmhouse-plan-to-3d" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="companion-title">
+      <div class="container companion-card">
+        <div>
+          <h2 id="companion-title">想要照片级效果图？</h2>
+          <p>配套仓库 <a href="https://github.com/UHU-523/farmhouse-plan-to-render" target="_blank" rel="noopener">farmhouse-plan-to-render</a> 提供本机 Blender Cycles 渲染、8 种风貌、5 个机位和 Blender 插件；同样完全在本机运行。</p>
+        </div>
+        <a class="button button--primary" href="https://uhu-523.github.io/farmhouse-plan-to-render/" target="_blank" rel="noopener">打开效果图页面 <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    <section class="section section--muted" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 id="faq-title">下载前你可能想知道</h2>
+        </div>
+        <div class="faq-wrap">
+          <div class="faq-list">
+            <details>
+              <summary>这个网页能直接在线运行 3D 吗？</summary>
+              <div class="faq-answer">
+                <p>不能。这是静态介绍与下载页，不运行 Python 或 Blender 后端。真正的解析与 3D 查看需要下载完整工具，在你自己的电脑上启动服务。这样数据不会离开本机。</p>
+              </div>
+            </details>
+            <details>
+              <summary>必须安装 Blender 吗？</summary>
+              <div class="faq-answer">
+                <p>Web 3D 工作台和 SketchUp 插件都不需要 Blender。只有需要照片级 Cycles 效果图时，才在配套的 farmhouse-plan-to-render 中安装 Blender 4.4+ / 5.x。</p>
+              </div>
+            </details>
+            <details>
+              <summary>SketchUp 插件创建的是原生组件吗？</summary>
+              <div class="faq-answer">
+                <p>插件会创建按场地、楼层、屋顶分组的 SketchUp 原生组、面和基础材质，每个构件组可以单独隐藏或编辑；它不是参数化墙体或门窗组件。房间量测、图纸核对和图集页绑定等能力仍在 Web 工作台里。</p>
+              </div>
+            </details>
+            <details>
+              <summary>我的 PDF 会被上传到哪里？</summary>
+              <div class="faq-answer">
+                <p>不会上传到云端。PDF 只在本机 Python 服务的一次请求中解析，结果写入本机项目目录；不需要 API Key，也不连接外部设计或图像生成服务。</p>
+              </div>
+            </details>
+            <details>
+              <summary>SketchUp 菜单找不到，或者导入没有反应？</summary>
+              <div class="faq-answer">
+                <p>先在 Extension Manager 确认扩展已启用并重启 SketchUp。导入前要确保完整工具正在运行，默认地址是 <span class="inline-code">http://127.0.0.1:8770</span>；如果端口变了，用菜单里的「设置 3D 服务地址…」调整。</p>
+              </div>
+            </details>
+            <details>
+              <summary>插件为什么需要完整工具包？</summary>
+              <div class="faq-answer">
+                <p>插件只负责 SketchUp 内的安装与建模界面；PDF 解析、页绑定校验与实测几何生成都在本机 Python 服务里。下载完整工具并启动服务后，插件才能获取模型。</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3.5 10.8 12 4l8.5 6.8"/>
+                <path d="M5.8 9.8v9.4h12.4V9.8"/>
+                <path d="M9.8 19.2v-5.6h4.4v5.6"/>
+              </svg>
+            </span>
+            <strong>农房平面图转 3D</strong>
+          </a>
+          <p class="footer-blurb">从农房方案图集 PDF 到可旋转、可量测、可核对的整院 3D。独立、本地优先，不需要 API Key，也不依赖云端服务。</p>
+        </div>
+        <div class="footer-col">
+          <h3>工具与文档</h3>
+          <ul>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d" target="_blank" rel="noopener">GitHub 仓库</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.1.0" target="_blank" rel="noopener">v1.1.0 Release</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/docs/USAGE.md" target="_blank" rel="noopener">使用说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/docs/CONFIGURATION.md" target="_blank" rel="noopener">配置说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/docs/API.md" target="_blank" rel="noopener">API 文档</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3>配套工具</h3>
+          <ul>
+            <li><a href="https://uhu-523.github.io/farmhouse-plan-to-render/" target="_blank" rel="noopener">效果图页面</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-render/releases/download/v1.1.0/farmhouse-plan-to-blender-1.0.0.zip" target="_blank" rel="noopener">Blender 插件下载</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/blob/main/plugins/sketchup/farmhouse_plan_to_sketchup/README.md" target="_blank" rel="noopener">SketchUp 插件说明</a></li>
+            <li><a href="https://github.com/UHU-523/farmhouse-plan-to-3d/issues" target="_blank" rel="noopener">问题反馈</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 UHU-523 · 代码以 MIT 许可发布。</span>
+        <span>本页为静态介绍与下载页 · 数据与后端都在你自己的电脑上运行。</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="截图预览" hidden>
+    <button class="lightbox-close" id="lightbox-close" type="button" aria-label="关闭截图预览">×</button>
+    <div class="lightbox-inner">
+      <img class="lightbox-image" id="lightbox-image" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+  </div>
+</body>
+</html>

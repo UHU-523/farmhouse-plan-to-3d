@@ -192,3 +192,9 @@ curl.exe -F "file=@samples\sample-plan.pdf" http://127.0.0.1:8770/api/3d/parse
 
 - 平面图转效果图（Blender Cycles）：[farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)
 - 本项目解析核心与三维前端从农房设计工作台 V19 独立整理而来，已移除方案生成、审图、方案展板和 Blender 渲染页面。
+
+## 11. SketchUp 插件与在线页面
+
+- 下载 SketchUp 插件（`.rbz`）与完整工具：[Release v1.1.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.1.0)。
+- 插件需要本机 3D 服务正在运行。安装后在 SketchUp 菜单 `Extensions > 农房平面图转 3D` 中导入 PDF、选择风貌；服务地址默认 `http://127.0.0.1:8770`，可在插件菜单修改。
+- 详细步骤见 [plugins/sketchup/farmhouse_plan_to_sketchup/README.md](../plugins/sketchup/farmhouse_plan_to_sketchup/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-3d/>。
