@@ -1,0 +1,7 @@
+{
+  "host": "127.0.0.1",
+  "port": 8770,
+  "open_browser": true,
+  "allow_remote": false,
+  "max_upload_mb": 16
+}
