@@ -1,59 +1,37 @@
-# 农房平面图转 3D · SketchUp 扩展
+# 农房平面图转 3D · SketchUp 扩展 1.1.0
 
-在 SketchUp 中通过本机 `farmhouse-plan-to-3d` 服务读取农房方案图集 PDF，生成可编辑的墙体、门窗、屋面、院落和庭院几何。
+只想看二楼动线，或给院子换一套铺装？导入农房方案图集时，选中要看的部分即可。模型按楼层和构件分组，保留图纸的方向和标高，便于在 SketchUp 里继续推敲方案。
 
-## 先决条件
+## 从示例开始
 
-1. 下载并解压 [farmhouse-plan-to-3d 完整工具](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-3d-v1.1.0.zip)。
-2. 双击 `start.cmd` 启动本地 3D 服务（默认 `http://127.0.0.1:8770`）。
-3. SketchUp 版本：建议 SketchUp 2021 或更新版本（扩展使用标准 Ruby API）。
+1. 下载并解压 [完整工具 v1.2.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-3d-v1.2.0.zip)。Windows 上运行 `start.cmd`，保持本机三维服务开启。
+2. 下载 [SketchUp 扩展 1.1.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-sketchup-1.1.0.rbz)，保留 .rbz 格式。建议使用 SketchUp 桌面版 2021 或更新版本。
+3. 在 SketchUp 的 `Extensions > Extension Manager` 选择 **Install Extension**，选取 .rbz 并启用「农房平面图转 3D」。
+4. 打开 `Extensions > 农房平面图转 3D > 检查服务连接`。默认地址为 `http://127.0.0.1:8770`，可在同一菜单修改。插件会把整份 PDF 送到所配地址解析，请使用可信服务。
+5. 点击「导入平面图 PDF...」，选取完整工具中的 `samples/sample-plan.pdf`。第一次可沿用「原图风貌」「完整模型」「保留」三个默认值。
+6. 导入后在大纲中展开「农房 3D · 图纸名」查看构件。模型以米为源单位，插件换算为 SketchUp 内部英寸，显示单位沿用当前项目。
 
-> 效果图不在此扩展中生成。需要照片级效果图时，请使用配套的 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)（Web / CLI）或 Blender 插件。
+## 本次想看哪一部分？
 
-## 安装
-
-1. 下载 [farmhouse-plan-to-sketchup-1.0.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz)。
-2. SketchUp 打开：`Extensions > Extension Manager`（旧版：`Window > Extension Manager`）。
-3. 点击 **Install Extension**，选择 `.rbz` 文件，确认安装并启用 **农房平面图转 3D**。
-4. 安装后在菜单栏 `Extensions > 农房平面图转 3D` 中找到命令。
-
-## 使用
-
-1. 保持 farmhouse-plan-to-3d 本地服务运行。
-2. 打开 SketchUp，菜单：`Extensions > 农房平面图转 3D > 导入平面图 PDF...`。
-3. 选择工作台导出的方案图集 PDF。
-4. 在弹窗中选择建筑风貌（默认「原图风貌」）。
-5. 等解析完成后，扩展会在当前模型中创建一个「农房 3D · 图纸名」组，并按楼层 / 屋顶 / 场地拆分子组，逐个构件创建面和材质。
-6. 导入完成后会显示构件组数量与面数。
-7. 可通过 `设置 3D 服务地址...` 修改默认服务地址（默认 `http://127.0.0.1:8770`）。
-
-## 导入内容
-
-- 实测网格中的墙体、门窗、屋面、楼梯、栏杆、庭院铺装与景观构件
-- 按楼层分为「1 层」「2 层」「屋顶与檐口」「场地与庭院」子组
-- 根据所选风貌自动赋予基础材质颜色（墙、屋面、木、石、玻璃、铜等）
-- 每个构件组单独成组，便于隐藏、移动或替换材质
-- 自动按图纸的 `angle` 修正朝向，单位转换为 SketchUp 内部英寸（显示为米）
-
-### 当前版本的限制
-
-- 这是**网格导入**，不是原生 SketchUp 墙体/门窗组件；导入后可以自由编辑面或替换为组件。
-- 不包含程序化树冠；只导入实测网格与场地构件，庭院树木可在 SketchUp 中自行补充。
-- 需要本机运行 Python 服务；扩展本身不打包 Python 依赖。
-- 目前仅支持 `farmhouse-plan-to-3d` 服务返回的 `measured` 几何；旧版/外部 PDF 若没有实测模型会提示无法导入。
-- 初次导入大型图集时 SketchUp 界面可能短暂停顿（创建面期间）。
-
-## 验证状态
-
-构建环境未安装 SketchUp，因此未做真实 SketchUp 启动与 Extension Manager 安装测试；已完成 Ruby 4.0.10 语法检查、SketchUp API 桩对象逻辑测试，并对运行中的 3D 服务实际完成了示例 PDF 的 `fetch_model`（127 个构件组）与 `build_scene`（26,348 个面）流程。首次在 SketchUp 中安装时如遇到兼容问题，请提交 issue 并附上 SketchUp 版本和报错日志。
-
-## 故障排查
-
-| 现象 | 处理 |
+| 导入范围 | 用途 |
 | --- | --- |
-| 提示无法连接三维服务 | 先运行完整工具的 `start.cmd`；检查 `Extensions > 农房平面图转 3D > 设置 3D 服务地址...`，默认 8770。 |
-| 选择文件后没有生成模型 | 确认选择的是工作台导出的方案图集 PDF；弹出错误时按提示处理。 |
-| 导入的面很多、耗时较长 | 属于正常；可以先在较小图集上验证。 |
-| 找不到菜单 | 打开 `Extension Manager` 确认扩展已启用；重启 SketchUp。 |
+| 完整模型 | 查看建筑与院落的整体关系，沿用旧版默认行为。 |
+| 仅建筑（含屋顶） | 单独研究整体体量和立面。 |
+| 仅场地与庭院 | 在场地组上推敲铺装和景观。 |
+| 仅屋顶与檐口 | 提取服务归入屋顶层的网格，检查屋面关系。 |
+| 指定楼层（去天花） | 解析后选择楼层，从上方查看房间。保留下一层接入该层的楼梯与护栏组，并按原层标记。 |
 
-完整文档见主仓库 `README.md`、`docs/USAGE.md` 与在线页面。
+把「室内家具」改为「不导入」可去掉标为 Furniture 的网格，方便重新布置。选项只影响本次新建的组。不同次数导入的模型可能在原位重叠，比较时可用大纲隐藏前一组。单层导入保留实际标高，楼上模型不会自动落到地面。
+
+## 使用边界
+
+- 需要配套 Python 服务返回 `measured.meshes`。支持带模型数据的方案图集，普通扫描 PDF 或任意 CAD 转存图可能无法导入。
+- 按服务给出的层级分类。某些檐饰可能归在建筑层，护栏与梯段也可能共用构件类别。选择范围可以减少在 SketchUp 中创建的几何量，完整图集仍会先在服务端解析。
+- 生成的是可编辑的面和组，附基础材质，不包含参数化墙窗组件、程序化树冠或施工合规判定。大型图集创建面时可能需要等待。
+- 需要渲染时可使用 [配套的 Blender 工具](https://github.com/UHU-523/farmhouse-plan-to-render)。
+
+## 验证与排查
+
+已用独立 Ruby 4.0.10 检查语法，以 API 桩对象测试五种范围、家具开关、缺失网格提示和示例 PDF 的解析结果。可在 SketchUp 外运行 `ruby plugins/sketchup/test_import.rb` 复测。未验证真实 SketchUp 安装、几何合并或材质显示。
+
+连接失败时核对本机服务地址和端口。找不到菜单时检查扩展是否启用。提示所选范围没有网格时先试「完整模型」，再核对源图集。反馈问题请附 SketchUp 版本、选择的范围及去除私人信息后的报错。

@@ -1,4 +1,5 @@
 import * as THREE from './vendor/three.module.js';
+import {downloadRooms} from './room-csv.js';
 import {placeLabels} from './room-labels.js';
 
 // Screen annotations share the exact model transform, including parcel yaw and layer separation.
@@ -10,6 +11,9 @@ export function createRoomOverlay(camera,renderer){
   const number=n=>units.value==='mm'?String(n):(n/1000).toFixed(3);
   const size=r=>number(r.width_mm)+' × '+number(r.depth_mm);
   const changed=el=>el.dispatchEvent(new Event('change',{bubbles:true}));
+  $('roomCsv').addEventListener('click', () => {
+    if (model && check.checked && !dock.hidden) downloadRooms(list, layer.value);
+  });
   function clear(){
     model=null;list=[];boxes=[];stamp='';rows.replaceChildren();ctx.clearRect(0,0,canvas.width,canvas.height);
     dock.hidden=canvas.hidden=pick.hidden=units.hidden=check.disabled=true;
@@ -54,6 +58,7 @@ export function createRoomOverlay(camera,renderer){
     pick.value=layer.value;
     const schedule=model.parsed.room_schedule;
     list=layer.value==='all'?schedule.flat():(schedule[Number(layer.value)]||[]);
+    $('roomCsv').disabled = !list.length;
     $('roomTitle').textContent=(layer.value==='all'?'全楼':(Number(layer.value)+1)+' 层')+' · '+list.length+' 个空间';
     for(const r of list){
       const btn=document.createElement('button'), detail=document.createElement('span');

@@ -16,6 +16,13 @@ module FarmhousePlanTo3D
   DOCS_URL = 'https://uhu-523.github.io/farmhouse-plan-to-3d/'.freeze
   SERVICE_KEY = 'farmhouse_plan_to_3d'.freeze
   METER_TO_INCH = 1.0 / 0.0254
+  SCOPES = {
+    '完整模型' => :all, '仅建筑（含屋顶）' => :building,
+    '仅场地与庭院' => :site, '仅屋顶与檐口' => :roof,
+    '指定楼层（去天花）' => :floor
+  }.freeze
+  # Same incoming stair elements as the WebGL single-floor view.
+  INCOMING = %w[Landing Riser Step Nosing Flight Post Rail Guard].freeze
 
   STYLE_LABELS = [
     ['原图风貌', nil],
@@ -122,9 +129,9 @@ module FarmhousePlanTo3D
 
     labels = STYLE_LABELS.map { |entry| entry[0] }
     result = UI.inputbox(
-      ['建筑风貌'],
-      ['原图风貌'],
-      [labels.join('|')],
+      ['建筑风貌', '导入范围', '室内家具'],
+      ['原图风貌', SCOPES.keys.first, '保留'],
+      [labels.join('|'), SCOPES.keys.join('|'), '保留|不导入'],
       '农房平面图转 3D'
     )
     return unless result.is_a?(Array)
@@ -139,7 +146,16 @@ module FarmhousePlanTo3D
     style_key = entry[1]
     begin
       data = fetch_model(pdf_path, style_key)
-      build_scene(data, File.basename(pdf_path, '.*'))
+      scope = SCOPES[result[1]]
+      floor = nil
+      if scope == :floor
+        names = (1..storeys(data)).map { |n| "#{n} 层" }
+        choice = UI.inputbox(['楼层'], [names.first], [names.join('|')], '选择要导入的楼层')
+        return unless choice.is_a?(Array)
+        floor = names.index(choice.first)
+      end
+      build_scene(data, File.basename(pdf_path, '.*'), scope: scope,
+                  floor: floor, furniture: result[2] != '不导入')
     rescue ServiceError => error
       UI.messagebox("导入失败：#{error.message}")
     rescue StandardError => error
@@ -268,7 +284,40 @@ module FarmhousePlanTo3D
     material
   end
 
-  def self.build_scene(data, base_name)
+  def self.storeys(data)
+    count = data['floors'] || data.dig('measured', 'floors')
+    [count.to_i, 1].max
+  end
+
+  def self.select_meshes(meshes, count, scope, floor, furniture)
+    raise ServiceError, '请选择有效的导入范围。' unless SCOPES.value?(scope)
+    if scope == :floor && !(floor.is_a?(Integer) && floor.between?(0, count - 1))
+      raise ServiceError, '所选楼层不在图集内。'
+    end
+
+    selected = meshes.select do |mesh|
+      next false unless mesh.is_a?(Hash)
+      name = mesh['name']
+      next false if !furniture && name == 'Furniture'
+      next true if scope == :all
+      level = mesh['level']
+      next false unless level.is_a?(Integer)
+      case scope
+      when :building then level >= 0
+      when :site then level == -1
+      when :roof then level >= count
+      when :floor
+        (level == floor && name != 'Ceiling') ||
+          (floor > 0 && level == floor - 1 && INCOMING.include?(name))
+      end
+    end
+    if selected.empty? || (scope == :floor && selected.none? { |mesh| mesh['level'] == floor })
+      raise ServiceError, '图集中没有所选范围的网格，请更换导入范围或核对图集。'
+    end
+    selected
+  end
+
+  def self.build_scene(data, base_name, scope: :all, floor: nil, furniture: true)
     model = Sketchup.active_model
     measured = data['measured']
     meshes = measured.is_a?(Hash) ? measured['meshes'] : nil
@@ -280,8 +329,9 @@ module FarmhousePlanTo3D
     angle = (measured['angle'] || 0).to_f * Math::PI / 180.0
     ca = Math.cos(angle)
     sa = Math.sin(angle)
-    floor_count = (data['floors'] || measured['floors'] || 1).to_i
-    floor_count = 1 if floor_count < 1
+    floor_count = storeys(data)
+    meshes = select_meshes(meshes, floor_count, scope, floor, furniture)
+    scope_name = scope == :floor ? "#{floor + 1} 层（去天花）" : SCOPES.key(scope)
 
     materials = {}
     object_count = 0
@@ -292,6 +342,7 @@ module FarmhousePlanTo3D
     begin
       root = model.entities.add_group
       root.name = "农房 3D · #{base_name}"
+      root.name += " · #{scope_name}" unless scope == :all
       level_groups = {}
 
       meshes.each do |group|
@@ -317,6 +368,7 @@ module FarmhousePlanTo3D
           unless parent
             parent = root.entities.add_group
             parent.name = level_label(level, floor_count)
+            parent.name += ' · 接入梯段与护栏' if scope == :floor && level < floor
             level_groups[level] = parent
           end
 
@@ -373,11 +425,12 @@ module FarmhousePlanTo3D
     UI.messagebox(
       "导入完成\n\n" \
       "风貌：#{style_key}\n" \
-      "层数：#{floor_count}\n" \
+      "图集层数：#{floor_count}\n" \
+      "导入范围：#{scope_name}\n" \
       "构件组：#{object_count}\n" \
       "面数：#{face_count}\n" \
       "跳过：#{skipped}\n\n" \
-      "提示：照片级效果图请使用配套的 farmhouse-plan-to-render（Web / CLI）或 Blender 插件。"
+      "各组保留图纸中的朝向和标高。可展开大纲查看构件。"
     )
   end
 

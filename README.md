@@ -1,18 +1,46 @@
 # 农房平面图转 3D
 
-**把农房方案图集 PDF 自动重建为可旋转、可切换风貌、可逐房量测的整院 3D。**
+**一张图纸里，楼梯接到哪儿、房间有多宽、院门朝哪边开？** 在浏览器里拆开看每层，再把选中的楼层带进 SketchUp。
+
+[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-3d-v1.2.0.zip) · [SketchUp 插件](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-sketchup-1.1.0.rbz) · [查看示例图集](samples/sample-plan.pdf)
+
+> 完整重建和逐房量测需要能通过图页校验、带内嵌模型与房间清单的方案图集。手机照片、扫描件和普通 CAD 打印 PDF 无法保证识别。第一次试用，启动服务后点击「载入示例图纸」即可。插件需配合本机服务。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-17584a.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-2b7c66.svg)](requirements.txt)
 [![WebGL](https://img.shields.io/badge/Three.js-r170-2b7c66.svg)](web/assets/vendor/three.module.js)
 
-本仓库从**农房设计工作台 V19** 中把「平面图转 3D」功能单独拆出：保留 PDF 解析、实测模型重建、WebGL 三维场景、房间量测和图纸核对，移除了方案生成、审图、方案展板等页面，以及不属于本功能的 Blender 渲染入口。独立部署，配置、示例、测试和文档都在仓库内。
+独立工具源自农房设计工作台 V19，v1.2.0 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
 
-> 只看效果图？照片级 Blender Cycles 渲染在配套仓库：[farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
+> 只看效果图？ Blender Cycles 渲染在配套仓库：[farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
 >
 > 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-3d](https://uhu-523.github.io/farmhouse-plan-to-3d/)。
 
-![农房平面图转 3D 工作台](docs/screenshots/workspace.png)
+
+
+![样例二层的 12 个空间](docs/screenshots/rooms-v12.png)
+
+## 逐房清单与 SketchUp 局部导入
+
+### 逐房核对与局部建模
+
+1. 在「房间尺寸与面积」里切换楼层，点清单定位房间。点击「导出 CSV」保存当前清单。分层展开并选全楼时可一次导出多层。
+2. 表格包含楼层、编号、名称、宽、进深、面积和图号。宽与进深固定用毫米，面积用平方米。编号前加 R，便于表格软件保留原编号。异形附属区的两条局部截线不代表整个区域的长宽，面积按轮廓计算。待复核的数值留空。请勿把逐房面积合计用作报建建筑面积。
+3. 只改屋顶时，在 SketchUp 插件选择「仅屋顶与檐口」。室内推敲可选指定楼层，按需关闭家具。导入结果是网格分组，原 PDF 与服务里的方案保持不变。
+
+带风貌参数且立面条件允许时，窗组会随风格变化。现代用连续折框，苏式用横梁与格心，欧式用冠檐和壁柱，新中式用深檐与木底。窗前余量不足会收浅或省略装饰。
+
+### 用自然语言调用
+
+> 帮我从这份农房方案图集提取二层尺寸表，标出缺数据的房间。
+
+完整工具内含 [Codex Skill](skills/farmhouse-plan-to-3d/SKILL.md)。先安装本仓库的 Python 依赖。把 `skills/farmhouse-plan-to-3d` 整个目录复制到 `~/.codex/skills/`，重启会话后输入 `$farmhouse-plan-to-3d` 和图集路径。单独下载 Skill 也要保留完整工具，告诉助手项目根目录与 Python 环境。脚本在仓库中可直接运行，复制到外部时添加 `--project "项目根目录"`。
+
+```bash
+python -X utf8 skills/farmhouse-plan-to-3d/scripts/run.py samples/sample-plan.pdf --floor 2 --out rooms-2.csv
+```
+
+使用新输出路径。脚本会在文件已存在或解析失败时停止。
 
 ## 功能
 
@@ -20,14 +48,14 @@
 - **图纸页绑定校验**：校验 PDF 页面与内嵌模型是否一致，避免用到过期/混版图纸。
 - **8 种建筑风貌**：新中式、江南、浙东、现代、闽南、徽派、苏式园林、欧式；带完整风貌参数的图集可实时重算屋面、门廊与檐口。
 - **院墙控制**：白墙/围栏两种形式，0.6–2.6 m 高度调节。
-- **查看看法**：爆炸图、半透明不透明度、逐层/整院查看、家具开关、PDF 页底图、用地红线叠加。
+- **视图控制**：爆炸图、半透明不透明度、逐层/整院查看、家具开关、PDF 页底图、用地红线叠加。
 - **尺寸与房间**：总尺寸、逐层详细尺寸、门窗/楼梯标注；带房间清单的图集可逐房显示净尺寸与面积。
 - **图纸核对**：图纸值与 3D 模型量测值逐项比对，支持只看差异、构件定位。
 - **光影与氛围**：太阳高度/方位、曝光、Bloom、室内暖光、SSAO 精美渲染。
 - **导出**：当前机位高清 PNG（含房间标注开关状态）。
 - **完全离线**：本地解析、本地 Three.js 渲染，不需要 API Key、不需要 Blender、不上传云端。
 
-![房间尺寸与面积模式（示例图纸，1 层）](docs/screenshots/room-measure.png)
+
 
 ## 快速开始
 
@@ -108,7 +136,7 @@ http://127.0.0.1:8770/?sample=1
 
 在 SketchUp 里直接把方案图集 PDF 重建为可编辑的 3D 农房与庭院。
 
-- 下载安装包：[farmhouse-plan-to-sketchup-1.0.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.1.0/farmhouse-plan-to-sketchup-1.0.0.rbz)
+- 下载安装包：[farmhouse-plan-to-sketchup-1.1.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-sketchup-1.1.0.rbz)
 - 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-3d](https://uhu-523.github.io/farmhouse-plan-to-3d/)
 - 插件详细说明：[plugins/sketchup/farmhouse_plan_to_sketchup/README.md](plugins/sketchup/farmhouse_plan_to_sketchup/README.md)
 
@@ -125,7 +153,7 @@ http://127.0.0.1:8770/?sample=1
 - 每个构件组单独成组，便于隐藏或编辑；支持 8 种风貌。
 - 需要 SketchUp 2021 或更新版本（标准 Ruby API）；本机未安装 SketchUp 时无法做真实安装测试，插件已通过 Ruby 语法检查与 SketchUp API 桩对象逻辑测试。
 - 目前只导入实测网格与场地构件，不含程序化树冠。
-- 照片级效果图请使用配套的 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render) 或 Blender 插件。
+- 效果图请使用配套的 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render) 或 Blender 插件。
 
 ## 配置
 
@@ -256,7 +284,7 @@ web/assets/3d.js（Three.js r170 / WebGL2）
 图纸缺少绑定的 `room_schedule` 房间清单；旧图/外部图会这样。新版工作台带房间量测的图集可正常使用。
 
 **为什么没有 AI 渲染按钮？**  
-独立版聚焦 3D 交互查看与核对；照片级效果图在 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
+独立版聚焦 3D 交互查看与核对；效果图在 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
 
 **端口被占用怎么办？**  
 应用会自动尝试后 10 个端口，或修改 `config.json` 的 `port` / 使用 `--port`。
@@ -282,3 +310,6 @@ web/assets/3d.js（Three.js r170 / WebGL2）
 ## English summary
 
 **Farmhouse Plan → 3D** turns a farmhouse plan-atlas PDF into an interactive WebGL 3D courtyard and house. It parses the embedded model, verifies page binding, rebuilds walls/openings/roof/landscape, supports eight regional styles, exploded floor views, on-demand room dimensions, drawing-vs-model audit and PNG export. Everything runs locally with Python + Flask + Three.js; no Blender, external API keys or cloud services are required. A SketchUp extension is included for native geometry import. See [docs/USAGE.md](docs/USAGE.md), [docs/CONFIGURATION.md](docs/CONFIGURATION.md) and [docs/API.md](docs/API.md).
+
+
+Export per-floor CSV schedules, or import selected geometry with the SketchUp extension. A Codex skill and a local runner are included. Use the bundled sample to check compatibility.

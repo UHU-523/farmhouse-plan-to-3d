@@ -1,0 +1,4 @@
+interface:
+  display_name: "农房三维与房间表"
+  short_description: "读取带模型的农房方案图集，按层导出房间净尺寸、面积 CSV，辅助 WebGL 浏览和 SketchUp 局部导入。"
+  default_prompt: "使用 $farmhouse-plan-to-3d，请导出这份图集二层的房间尺寸表。"

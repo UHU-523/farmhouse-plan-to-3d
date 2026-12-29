@@ -1,5 +1,27 @@
 # 使用说明
 
+## v1.2.0
+
+### 逐房核对与局部建模
+
+1. 在「房间尺寸与面积」里切换楼层，点清单定位房间。点击「导出 CSV」保存当前清单。分层展开并选全楼时可一次导出多层。
+2. 表格包含楼层、编号、名称、宽、进深、面积和图号。宽与进深固定用毫米，面积用平方米。编号前加 R，便于表格软件保留原编号。异形附属区的两条局部截线不代表整个区域的长宽，面积按轮廓计算。待复核的数值留空。请勿把逐房面积合计用作报建建筑面积。
+3. 只改屋顶时，在 SketchUp 插件选择「仅屋顶与檐口」。室内推敲可选指定楼层，按需关闭家具。导入结果是网格分组，原 PDF 与服务里的方案保持不变。
+
+带风貌参数且立面条件允许时，窗组会随风格变化。现代用连续折框，苏式用横梁与格心，欧式用冠檐和壁柱，新中式用深檐与木底。窗前余量不足会收浅或省略装饰。
+
+### 用自然语言调用
+
+> 帮我从这份农房方案图集提取二层尺寸表，标出缺数据的房间。
+
+完整工具内含 [Codex Skill](../skills/farmhouse-plan-to-3d/SKILL.md)。先安装本仓库的 Python 依赖。把 `skills/farmhouse-plan-to-3d` 整个目录复制到 `~/.codex/skills/`，重启会话后输入 `$farmhouse-plan-to-3d` 和图集路径。单独下载 Skill 也要保留完整工具，告诉助手项目根目录与 Python 环境。脚本在仓库中可直接运行，复制到外部时添加 `--project "项目根目录"`。
+
+```bash
+python -X utf8 skills/farmhouse-plan-to-3d/scripts/run.py samples/sample-plan.pdf --floor 2 --out rooms-2.csv
+```
+
+使用新输出路径。脚本会在文件已存在或解析失败时停止。
+
 本文逐步说明如何用 `farmhouse-plan-to-3d` 把平面图 PDF 转成可交互三维场景，并介绍界面中的全部控制项。
 
 ![3D 工作台界面](screenshots/workspace.png)
@@ -147,7 +169,7 @@ curl.exe -F "file=@samples\sample-plan.pdf" http://127.0.0.1:8770/api/3d/parse
 
 - 点击「导出高清图」保存当前相机视角的 PNG（文件名带层数、时间戳）。
 - 导出包含场景和已开启的房间标注；分辨率与当前浏览器窗口画布有关。
-- 这是一个截图式导出，不重新渲染光照光线追踪；若需要照片级效果，请使用 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
+- 这是一个截图式导出，不重新渲染光照光线追踪；若需要效果，请使用 [farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
 
 ### 5.11 PDF 图片面板
 
@@ -186,7 +208,7 @@ curl.exe -F "file=@samples\sample-plan.pdf" http://127.0.0.1:8770/api/3d/parse
 | 房间量测开关灰色 | 图纸没有绑定房间清单；参见 §5.8。 |
 | 尺寸对不上 | 用「核对图纸与 3D 模型」查看差异；旧图或外部 PDF 可能缺少精确几何。 |
 | 如何局域网共享 | 修改 `config.json` 的 `host` 和 `allow_remote`，详见 `docs/CONFIGURATION.md`。 |
-| 为什么没有 Blender 渲染按钮 | 本仓库只负责 3D；照片级效果图请使用 `farmhouse-plan-to-render`（也可用其 `/api/render` 或 CLI）。 |
+| 为什么没有 Blender 渲染按钮 | 本仓库只负责 3D；效果图请使用 `farmhouse-plan-to-render`（也可用其 `/api/render` 或 CLI）。 |
 
 ## 10. 相关项目
 
@@ -195,6 +217,6 @@ curl.exe -F "file=@samples\sample-plan.pdf" http://127.0.0.1:8770/api/3d/parse
 
 ## 11. SketchUp 插件与在线页面
 
-- 下载 SketchUp 插件（`.rbz`）与完整工具：[Release v1.1.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.1.0)。
+- 下载 SketchUp 插件（`.rbz`）与完整工具：[Release v1.2.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.2.0)。
 - 插件需要本机 3D 服务正在运行。安装后在 SketchUp 菜单 `Extensions > 农房平面图转 3D` 中导入 PDF、选择风貌；服务地址默认 `http://127.0.0.1:8770`，可在插件菜单修改。
 - 详细步骤见 [plugins/sketchup/farmhouse_plan_to_sketchup/README.md](../plugins/sketchup/farmhouse_plan_to_sketchup/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-3d/>。

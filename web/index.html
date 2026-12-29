@@ -401,6 +401,9 @@
     #roomMeasureBar select {width:auto;height:29px;min-height:0;padding:2px 4px;font-size:13px;background:white;color:#23443c;border:1px solid #ccd8d4;border-radius:6px}
     #roomWait,#roomNote,#roomKey {color:#506760;font-size:12px}
     #roomDock {right:12px;top:120px;bottom:54px;width:248px; padding:13px;display:flex;flex-direction:column;gap:6px}
+    .room-actions {display:flex;align-items:center;justify-content:space-between;gap:4px}
+    #roomCsv {width:auto;min-height:28px;white-space:nowrap;cursor:pointer;padding:4px 8px;border:1px solid #b9d6ca;border-radius:6px;background:#edf8f3;color:#135445;font-size:12px;font-weight:600}
+    #roomCsv:hover {background:#d6f0e5}
     #roomTitle {font-size:15px} #roomRows {overflow:auto;flex:1;min-height:0}
     #roomRows button {display:block;text-align:left;width:100%;padding:7px 6px;border:none;border-bottom:1px solid #dde8e3;color:#203b36;border-radius:5px;background:transparent;font:inherit;cursor:pointer}
     #roomRows button>span {display:block;font-size:12px;color:#48645d;font-variant-numeric:tabular-nums}
@@ -441,7 +444,9 @@
     <select id="roomUnits" aria-label="长度单位" hidden><option value="mm">毫米</option><option value="m">米</option></select>
   </div>
   <aside id="roomDock" hidden aria-label="逐房尺寸清单">
-    <b id="roomTitle"></b>
+    <div class="room-actions"><b id="roomTitle"></b>
+      <button id="roomCsv" type="button" title="导出当前楼层的毫米尺寸与平方米面积" disabled>导出 CSV</button>
+    </div>
     <div id="roomNote" aria-live="polite"></div>
     <div id="roomRows"></div>
     <div id="roomKey"></div>
@@ -621,7 +626,7 @@
         </label>
       </div>
       <button id="aiRenderBtn" class="secondary" type="button" hidden>AI 渲染效果图（Blender Cycles）</button>
-      <p class="sub-tip" style="margin-top:6px;" hidden>照片级效果图请使用配套项目 farmhouse-plan-to-render。</p>
+      <p class="sub-tip" style="margin-top:6px;" hidden>效果图请使用配套项目 farmhouse-plan-to-render。</p>
     </details>
 
     <div class="btn-group">
