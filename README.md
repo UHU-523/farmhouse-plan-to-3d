@@ -2,7 +2,7 @@
 
 **一张图纸里，楼梯接到哪儿、房间有多宽、院门朝哪边开？** 在浏览器里拆开看每层，再把选中的楼层带进 SketchUp。
 
-[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-3d-v1.2.0.zip) · [SketchUp 插件](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-sketchup-1.1.0.rbz) · [查看示例图集](samples/sample-plan.pdf)
+[下载完整工具](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.1/farmhouse-plan-to-3d-v1.2.1.zip) · [SketchUp 插件](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.1/farmhouse-plan-to-sketchup-1.1.0.rbz) · [查看示例图集](samples/sample-plan.pdf)
 
 > 完整重建和逐房量测需要能通过图页校验、带内嵌模型与房间清单的方案图集。手机照片、扫描件和普通 CAD 打印 PDF 无法保证识别。第一次试用，启动服务后点击「载入示例图纸」即可。插件需配合本机服务。
 
@@ -10,7 +10,7 @@
 [![Python](https://img.shields.io/badge/python-3.10%2B-2b7c66.svg)](requirements.txt)
 [![WebGL](https://img.shields.io/badge/Three.js-r170-2b7c66.svg)](web/assets/vendor/three.module.js)
 
-独立工具源自农房设计工作台 V19，v1.2.0 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
+独立工具源自农房设计工作台 V19，v1.2.1 同步了 V33 的窗组构造。图纸解析和场景计算在本机完成。
 
 > 只看效果图？ Blender Cycles 渲染在配套仓库：[farmhouse-plan-to-render](https://github.com/UHU-523/farmhouse-plan-to-render)。
 >
@@ -136,7 +136,7 @@ http://127.0.0.1:8770/?sample=1
 
 在 SketchUp 里直接把方案图集 PDF 重建为可编辑的 3D 农房与庭院。
 
-- 下载安装包：[farmhouse-plan-to-sketchup-1.1.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.0/farmhouse-plan-to-sketchup-1.1.0.rbz)
+- 下载安装包：[farmhouse-plan-to-sketchup-1.1.0.rbz](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.1/farmhouse-plan-to-sketchup-1.1.0.rbz)
 - 在线介绍与下载页：[uhu-523.github.io/farmhouse-plan-to-3d](https://uhu-523.github.io/farmhouse-plan-to-3d/)
 - 插件详细说明：[plugins/sketchup/farmhouse_plan_to_sketchup/README.md](plugins/sketchup/farmhouse_plan_to_sketchup/README.md)
 

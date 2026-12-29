@@ -21,7 +21,7 @@
 ```json
 {
   "service": "farmhouse-plan-to-3d",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "features": ["plan-pdf-to-3d", "interactive-webgl", "room-measure", "plan-audit"],
   "sample_available": true,
   "data_available": true,
