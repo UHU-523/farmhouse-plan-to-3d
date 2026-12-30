@@ -1,6 +1,10 @@
 # 使用说明
 
-## v1.2.1
+## v1.2.2 · 斜边院门和分户步道
+
+修复斜边地块裁切后院门残留薄墙的问题。图集明确标注 120 mm 围墙预留时按图建模，旧图缺少该字段时沿用 220 mm。读取分户步道，按实际接到用地边界的路段留口。未接路的室内外空间仍需人工核对。
+
+更新后请重启本机服务，重新载入图集。既有导出的模型与图片不会被覆盖。
 
 ### 逐房核对与局部建模
 
@@ -217,6 +221,6 @@ curl.exe -F "file=@samples\sample-plan.pdf" http://127.0.0.1:8770/api/3d/parse
 
 ## 11. SketchUp 插件与在线页面
 
-- 下载 SketchUp 插件（`.rbz`）与完整工具：[Release v1.2.1](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.2.1)。
+- 下载 SketchUp 插件（`.rbz`）与完整工具：[Release v1.2.2](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/tag/v1.2.2)。
 - 插件需要本机 3D 服务正在运行。安装后在 SketchUp 菜单 `Extensions > 农房平面图转 3D` 中导入 PDF、选择风貌；服务地址默认 `http://127.0.0.1:8770`，可在插件菜单修改。
 - 详细步骤见 [plugins/sketchup/farmhouse_plan_to_sketchup/README.md](../plugins/sketchup/farmhouse_plan_to_sketchup/README.md)；在线介绍与下载页：<https://uhu-523.github.io/farmhouse-plan-to-3d/>。

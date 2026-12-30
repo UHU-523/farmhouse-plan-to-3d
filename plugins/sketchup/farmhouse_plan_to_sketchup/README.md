@@ -4,8 +4,8 @@
 
 ## 从示例开始
 
-1. 下载并解压 [完整工具 v1.2.1](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.1/farmhouse-plan-to-3d-v1.2.1.zip)。Windows 上运行 `start.cmd`，保持本机三维服务开启。
-2. 下载 [SketchUp 扩展 1.1.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.1/farmhouse-plan-to-sketchup-1.1.0.rbz)，保留 .rbz 格式。建议使用 SketchUp 桌面版 2021 或更新版本。
+1. 下载并解压 [完整工具 v1.2.2](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.2/farmhouse-plan-to-3d-v1.2.2.zip)。Windows 上运行 `start.cmd`，保持本机三维服务开启。
+2. 下载 [SketchUp 扩展 1.1.0](https://github.com/UHU-523/farmhouse-plan-to-3d/releases/download/v1.2.2/farmhouse-plan-to-sketchup-1.1.0.rbz)，保留 .rbz 格式。建议使用 SketchUp 桌面版 2021 或更新版本。
 3. 在 SketchUp 的 `Extensions > Extension Manager` 选择 **Install Extension**，选取 .rbz 并启用「农房平面图转 3D」。
 4. 打开 `Extensions > 农房平面图转 3D > 检查服务连接`。默认地址为 `http://127.0.0.1:8770`，可在同一菜单修改。插件会把整份 PDF 送到所配地址解析，请使用可信服务。
 5. 点击「导入平面图 PDF...」，选取完整工具中的 `samples/sample-plan.pdf`。第一次可沿用「原图风貌」「完整模型」「保留」三个默认值。
